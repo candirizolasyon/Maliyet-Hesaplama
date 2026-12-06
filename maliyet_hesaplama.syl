@@ -1,0 +1,35 @@
+# SYL v2 sözdizimiyle örnek maliyet hesabı.
+# Varsayılanlar yalnızca örnektir; gerçek teklif rakamları yönetim panelinden girilmelidir.
+
+TANIMLA alan_m2 <- 120;
+TANIMLA fire_orani <- 0.05;
+TANIMLA levha_tuketim_m2 <- 1.05;
+TANIMLA levha_birim_fiyat <- 245;
+TANIMLA yapistirici_tuketim_kg <- 5;
+TANIMLA yapistirici_birim_fiyat <- 12.5;
+TANIMLA iscilik_saat_m2 <- 0.32;
+TANIMLA iscilik_saat_ucreti <- 280;
+TANIMLA genel_gider_orani <- 0.07;
+TANIMLA kar_orani <- 0.18;
+TANIMLA kdv_orani <- 0.20;
+
+TANIMLA fireli_alan <- alan_m2 * (1 + fire_orani);
+TANIMLA levha_maliyeti <- fireli_alan * levha_tuketim_m2 * levha_birim_fiyat;
+TANIMLA yapistirici_maliyeti <- fireli_alan * yapistirici_tuketim_kg * yapistirici_birim_fiyat;
+TANIMLA iscilik_maliyeti <- alan_m2 * iscilik_saat_m2 * iscilik_saat_ucreti;
+TANIMLA ara_toplam <- levha_maliyeti + yapistirici_maliyeti + iscilik_maliyeti;
+TANIMLA genel_gider <- ara_toplam * genel_gider_orani;
+TANIMLA kar <- (ara_toplam + genel_gider) * kar_orani;
+TANIMLA vergi_matrahi <- ara_toplam + genel_gider + kar;
+TANIMLA kdv <- vergi_matrahi * kdv_orani;
+TANIMLA teklif_toplami <- vergi_matrahi + kdv;
+
+YAZDIR("Alan (m²):", alan_m2);
+YAZDIR("Fireli alan (m²):", fireli_alan);
+YAZDIR("Levha maliyeti (TL):", levha_maliyeti);
+YAZDIR("Yapıştırıcı maliyeti (TL):", yapistirici_maliyeti);
+YAZDIR("İşçilik maliyeti (TL):", iscilik_maliyeti);
+YAZDIR("Genel gider (TL):", genel_gider);
+YAZDIR("Kâr (TL):", kar);
+YAZDIR("KDV (TL):", kdv);
+YAZDIR("Tahmini teklif toplamı (TL):", teklif_toplami);
